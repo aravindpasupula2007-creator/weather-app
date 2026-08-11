@@ -1,61 +1,100 @@
+
 console.log("Weather App loaded");
 
 const locationElement = document.getElementById("location");
 
 function getUserLocation() {
-  if (!navigator.geolocation) {
-    locationElement.textContent =
-      "Geolocation is not supported by this browser.";
-    return;
-  }
+    if (!navigator.geolocation) {
+        locationElement.textContent =
+            "Geolocation is not supported by this browser.";
+        return;
+    }
 
-  navigator.geolocation.getCurrentPosition(
-    handleLocationSuccess,
-    handleLocationError,
-  );
+    navigator.geolocation.getCurrentPosition(
+        handleLocationSuccess,
+        handleLocationError
+    );
 }
 
 async function handleLocationSuccess(position) {
-  const latitude = position.coords.latitude;
-  const longitude = position.coords.longitude;
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
 
-  console.log("Latitude:", latitude);
-  console.log("Longitude:", longitude);
+    console.log("Latitude:", latitude);
+    console.log("Longitude:", longitude);
 
-  locationElement.textContent = "Finding your location...";
+    locationElement.textContent = "Finding your location...";
 
-  try {
-    const locationData = await reverseGeocode(latitude, longitude);
+    try {
+        // Reverse geocoding
+        const locationData = await reverseGeocode(latitude, longitude);
 
-    console.log("Reverse geocoding response:", locationData);
-    console.log("Address object:", locationData.address);
+        console.log(
+            "Reverse geocoding response:",
+            locationData
+        );
 
-    const address = locationData.address;
+        console.log(
+            "Address object:",
+            locationData.address
+        );
 
-    const locality =
-      address.city ||
-      address.town ||
-      address.village ||
-      address.hamlet ||
-      address.municipality ||
-      "Unknown location";
+        const address = locationData.address;
 
-    const state = address.state || "";
-    const country = address.country || "";
-    locationElement.textContent =
-    `${locality}, ${state}, ${country}`;
-  } catch (error) {
-    console.error("Reverse geocoding error:", error);
+        const locality =
+            address.city ||
+            address.town ||
+            address.village ||
+            address.hamlet ||
+            address.municipality ||
+            "Unknown location";
 
-    locationElement.textContent =
-      "We got your coordinates, but couldn't identify your location.";
-  }
+        const state = address.state || "";
+        const country = address.country || "";
+
+        locationElement.textContent =
+            `${locality}, ${state}, ${country}`;
+
+        // Weather data
+        const weatherData = await getWeather(
+            latitude,
+            longitude
+        );
+
+        console.log(
+            "Weather response:",
+            weatherData
+        );
+
+        // Normalize weather data
+        const weather = normalizeWeatherData(
+            weatherData
+        );
+
+        console.log(
+            "Normalized weather:",
+            weather
+        );
+
+    } catch (error) {
+        console.error(
+            "Application error:",
+            error
+        );
+
+        locationElement.textContent =
+            "Something went wrong while loading your location and weather.";
+    }
 }
 
 function handleLocationError(error) {
-  console.error("Location error:", error);
+    console.error(
+        "Location error:",
+        error
+    );
 
-  locationElement.textContent = "Unable to get your location.";
+    locationElement.textContent =
+        "Unable to get your location.";
 }
 
 getUserLocation();
