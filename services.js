@@ -8,11 +8,15 @@ async function reverseGeocode(latitude, longitude) {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error(`Reverse geocoding failed: ${response.status}`);
+        throw new Error(
+            `Reverse geocoding failed: ${response.status}`
+        );
     }
 
     return response.json();
 }
+
+
 async function getWeather(latitude, longitude) {
     const url =
         `https://api.open-meteo.com/v1/forecast` +
@@ -24,25 +28,15 @@ async function getWeather(latitude, longitude) {
     const response = await fetch(url);
 
     if (!response.ok) {
-        throw new Error(`Weather request failed: ${response.status}`);
+        throw new Error(
+            `Weather request failed: ${response.status}`
+        );
     }
 
     return response.json();
 }
-function normalizeWeatherData(weatherData) {
-    const current = weatherData.current;
 
-    return {
-        temperature: current.temperature_2m,
-        feelsLike: current.apparent_temperature,
-        humidity: current.relative_humidity_2m,
-        windSpeed: current.wind_speed_10m,
-        weatherCode: current.weather_code,
-        condition: getWeatherCondition(current.weather_code),
-        time: current.time,
-        timezone: weatherData.timezone
-    };
-}
+
 function getWeatherCondition(weatherCode) {
     const weatherConditions = {
         0: "Clear sky",
@@ -75,4 +69,57 @@ function getWeatherCondition(weatherCode) {
     };
 
     return weatherConditions[weatherCode] || "Unknown weather";
+}
+
+
+function getWeatherIcon(weatherCode) {
+    const weatherIcons = {
+        0: "☀️",
+
+        1: "🌤️",
+        2: "⛅",
+        3: "☁️",
+
+        45: "🌫️",
+        48: "🌫️",
+
+        51: "🌦️",
+        53: "🌦️",
+        55: "🌧️",
+
+        61: "🌧️",
+        63: "🌧️",
+        65: "🌧️",
+
+        71: "🌨️",
+        73: "❄️",
+        75: "❄️",
+
+        80: "🌦️",
+        81: "🌧️",
+        82: "🌧️",
+
+        95: "⛈️",
+        96: "⛈️",
+        99: "⛈️"
+    };
+
+    return weatherIcons[weatherCode] || "🌡️";
+}
+
+
+function normalizeWeatherData(weatherData) {
+    const current = weatherData.current;
+
+    return {
+        temperature: current.temperature_2m,
+        feelsLike: current.apparent_temperature,
+        humidity: current.relative_humidity_2m,
+        windSpeed: current.wind_speed_10m,
+        weatherCode: current.weather_code,
+        condition: getWeatherCondition(current.weather_code),
+        icon: getWeatherIcon(current.weather_code),
+        time: current.time,
+        timezone: weatherData.timezone
+    };
 }

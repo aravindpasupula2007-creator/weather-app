@@ -3,19 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Weather App</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main>
-        <h1>Weather App</h1>
+    <main class="weather-app">
 
-        <p id="location">Getting your location...</p>
+        <header class="app-header">
+            <h1>Weather App</h1>
+            <p id="location">Getting your location...</p>
+        </header>
+
+        <section class="current-weather">
+
+            <div class="temperature-section">
+                <div id="weather-icon" class="weather-icon">🌡️</div>
+                <p id="temperature">--°C</p>
+                <p id="condition">Loading weather...</p>
+            </div>
+
+            <div class="weather-details">
+
+                <div class="weather-detail">
+                    <span>Feels like</span>
+                    <strong id="feels-like">--°C</strong>
+                </div>
+
+                <div class="weather-detail">
+                    <span>Humidity</span>
+                    <strong id="humidity">--%</strong>
+                </div>
+
+                <div class="weather-detail">
+                    <span>Wind</span>
+                    <strong id="wind-speed">-- km/h</strong>
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
     <script src="services.js"></script>
     <script src="app.js"></script>
+
 </body>
 </html>

@@ -1,3 +1,85 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
+    min-height: 100vh;
     font-family: Arial, sans-serif;
+    background: #f2f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.weather-app {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+#location {
+    font-size: 1rem;
+    color: #666;
+}
+
+.current-weather {
+    text-align: center;
+}
+
+.temperature-section {
+    margin-bottom: 32px;
+}
+
+#temperature {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#condition {
+    font-size: 1.25rem;
+    color: #555;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.weather-detail {
+    padding: 16px 10px;
+    background: #f5f7fa;
+    border-radius: 12px;
+}
+
+.weather-detail span {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.weather-detail strong {
+    font-size: 1rem;
+}
+.weather-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
 }
