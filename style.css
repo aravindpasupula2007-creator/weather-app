@@ -83,3 +83,110 @@ body {
     font-size: 4rem;
     margin-bottom: 12px;
 }
+#retry-button {
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#retry-button:hover {
+    opacity: 0.85;
+}
+.forecast-section {
+    margin-top: 32px;
+}
+
+.forecast-section h2 {
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+}
+
+.daily-forecast {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.forecast-day {
+    display: grid;
+    grid-template-columns: 1.2fr 0.6fr 1.5fr 1fr 0.8fr;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: #f5f7fa;
+    border-radius: 12px;
+}
+
+.forecast-date {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.forecast-icon {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.forecast-condition {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.forecast-temperatures {
+    display: flex;
+    gap: 8px;
+}
+
+.forecast-temperatures span {
+    color: #777;
+}
+
+.forecast-rain {
+    font-size: 0.8rem;
+}
+.hourly-forecast {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.hourly-item {
+    min-width: 90px;
+    padding: 14px 10px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.hourly-time {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.hourly-icon {
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.hourly-temperature {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.hourly-rain {
+    font-size: 0.75rem;
+    color: #666;
+}
+#location-accuracy {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #777;
+}

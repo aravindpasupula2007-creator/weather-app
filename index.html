@@ -1,56 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Weather App</title>
 
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-<body>
-
+  <body>
     <main class="weather-app">
+      <header class="app-header">
+        <h1>Weather App</h1>
 
-        <header class="app-header">
-            <h1>Weather App</h1>
-            <p id="location">Getting your location...</p>
-        </header>
+        <p id="location">Getting your location...</p>
 
-        <section class="current-weather">
+        <p id="location-accuracy"></p>
+        
+        <button id="retry-button" type="button" hidden>Try Again</button>
+      </header>
 
-            <div class="temperature-section">
-                <div id="weather-icon" class="weather-icon">🌡️</div>
-                <p id="temperature">--°C</p>
-                <p id="condition">Loading weather...</p>
-            </div>
+      <section class="current-weather">
+        <div class="temperature-section">
+          <div id="weather-icon" class="weather-icon">🌡️</div>
+          <p id="temperature">--°C</p>
+          <p id="condition">Loading weather...</p>
+        </div>
 
-            <div class="weather-details">
+        <div class="weather-details">
+          <div class="weather-detail">
+            <span>Feels like</span>
+            <strong id="feels-like">--°C</strong>
+          </div>
 
-                <div class="weather-detail">
-                    <span>Feels like</span>
-                    <strong id="feels-like">--°C</strong>
-                </div>
+          <div class="weather-detail">
+            <span>Humidity</span>
+            <strong id="humidity">--%</strong>
+          </div>
 
-                <div class="weather-detail">
-                    <span>Humidity</span>
-                    <strong id="humidity">--%</strong>
-                </div>
+          <div class="weather-detail">
+            <span>Wind</span>
+            <strong id="wind-speed">-- km/h</strong>
+          </div>
+        </div>
+      </section>
+      <section class="forecast-section">
+        <h2>Next 24 Hours</h2>
 
-                <div class="weather-detail">
-                    <span>Wind</span>
-                    <strong id="wind-speed">-- km/h</strong>
-                </div>
+        <div id="hourly-forecast" class="hourly-forecast">
+          <!-- Hourly forecast cards will be inserted here -->
+        </div>
+      </section>
+      <section class="forecast-section">
+        <h2>7-Day Forecast</h2>
 
-            </div>
-
-        </section>
-
+        <div id="daily-forecast" class="daily-forecast">
+          <!-- Forecast cards will be inserted here -->
+        </div>
+      </section>
     </main>
 
     <script src="services.js"></script>
     <script src="app.js"></script>
-
-</body>
+  </body>
 </html>
